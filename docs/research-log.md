@@ -210,3 +210,10 @@ Decisão: PoC de acesso pelo navegador concluída; continuar WebHID para investi
 - Os horários das últimas capturas já são 2026-11-03 UTC, ainda 2026-11-02 no fuso do usuário. Estado final: tabela original de sete valores, três habilitados, índice 1/1200 DPI e polling 1000 Hz. Referências temporárias de bancada foram removidas e backups/evidências mantidos.
 - Não foi necessário comando extra de commit nesses experimentos. Isso demonstra persistência no conjunto mouse/receptor, sem identificar o componente que armazena os dados nem oferecer leitura web completa. A conferência e a recuperação após reconexão continuam nativas; não há editor autônomo de produção.
 - Regressões agora incluem as capturas físicas de aplicação, persistência e restauração. Passaram 46 testes TypeScript, 28 Python e builds web/desktop. Builds não contêm referências `.bench`/`bench`; nenhum commit ou publicação foi feito.
+
+## 2026-12-25 — estudo de suporte ao MT760 no OpenMouse
+
+- Analisados `mouse-protocol` (`da38edb`), `openmouse-bridge` (`8e8479d`) e `openmouse` (`2cae3a0`). O driver do VT9 Pro já usa o mesmo canal `BA`; o MT760 precisa de um driver próprio por causa dos registradores e das respostas curtas.
+- A Bridge atual descarta o byte de status das respostas da Rapoo. A correção foi identificada e testada em clone local.
+- Um protótipo descartável passou nos testes automatizados e em um painel com Bridge simulada. Não rodou no mouse físico, e nenhum fork, commit ou PR foi feito no OpenMouse.
+- Resultado e próximos passos: `docs/openmouse/README.md`.
